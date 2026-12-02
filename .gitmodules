@@ -7,3 +7,9 @@
 [submodule "lib/pico-sdk"]
 	path = lib/pico-sdk
 	url = https://github.com/raspberrypi/pico-sdk
+[submodule "lib/Unity"]
+	path = lib/Unity
+	url = git@github.com:ThrowTheSwitch/Unity.git
+[submodule "lib/FreeRTOS-Kernel"]
+	path = lib/FreeRTOS-Kernel
+	url = git@github.com:FreeRTOS/FreeRTOS-Kernel.git
