@@ -51,6 +51,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "temp_sense.h"   
 
 #include "gatt_counter.h"
 #include "btstack.h"
@@ -98,7 +99,7 @@ const uint8_t adv_data_len = sizeof(adv_data);
 static void le_counter_setup(void){
 
     l2cap_init();
-
+     temp_sense_init();
     // setup SM: Display only
     sm_init();
 
@@ -149,8 +150,9 @@ static int  counter_string_len;
 
 static void beat(void){
     counter++;
-    counter_string_len = snprintf(counter_string, sizeof(counter_string), "BTstack counter %04u", counter);
     puts(counter_string);
+  // removed while loop because it is locking
+   
 }
 
 static void heartbeat_handler(struct btstack_timer_source *ts){
@@ -220,6 +222,15 @@ static uint16_t att_read_callback(hci_con_handle_t connection_handle, uint16_t a
 
     if (att_handle == ATT_CHARACTERISTIC_0000FF11_0000_1000_8000_00805F9B34FB_01_VALUE_HANDLE){
         return att_read_callback_handle_blob((const uint8_t *)counter_string, counter_string_len, offset, buffer, buffer_size);
+    }
+// temp sense
+    if (att_handle == ATT_CHARACTERISTIC_ORG_BLUETOOTH_CHARACTERISTIC_TEMPERATURE_01_VALUE_HANDLE){
+        int16_t centidegrees = (int16_t)(temp_sense_read() * 100.0f);
+        uint8_t value[2]; 
+        value[0] = centidegrees & 0xFF;         // low
+        value[1] = (centidegrees >> 8) & 0xFF;  // I believe this is the high value
+        return att_read_callback_handle_blob(value, sizeof(value), offset, buffer, buffer_size);
+
     }
     return 0;
 }

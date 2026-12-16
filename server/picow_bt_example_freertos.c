@@ -34,6 +34,18 @@ static void packet_handler(uint8_t packet_type, uint16_t channel, uint8_t *packe
             gap_local_bd_addr(local_addr);
             printf("BTstack up and running on %s.\n", bd_addr_to_str(local_addr));
             break;
+<<<<<<< HEAD
+=======
+        case BTSTACK_EVENT_NR_CONNECTIONS_CHANGED:
+        uint32_t numberConnections; 
+            if(numberConnections =btstack_event_nr_connections_changed_get_number_connections(packet)){
+                printf("Connected \n" ,numberConnections )
+            }
+            else{
+                printf("Not Connected \n" )
+            }
+
+>>>>>>> 92bd09b (Added Temp sense, gatt and overall bug fix)
         default:
             break;
     }
